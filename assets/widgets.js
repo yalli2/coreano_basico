@@ -156,7 +156,7 @@ window.renderLesson=function(n){
   main.append(h("div",{class:"lhero b"+d.block},h("div",{class:"lnum"},t("lesson")+" "+n),h("h1",null,d.icon+" ",h("span",{html:rich(L(d.title))})),
     h("div",{class:"lko ko"},d.ko),h("p",{class:"lsub",html:rich(L(d.subtitle))})));
   const toc=h("nav",{class:"toc"}); main.append(toc);
-  if(d.video) main.append(W.video(d.video)||"");
+  /* 강의 영상은 동영상 강의실(coreano_basico_class)에서 제공 */
   main.append(goalsBox(d.goals));
   d.sections.forEach((s,i)=>{ const id="s"+(i+1); toc.append(h("a",{href:"#"+id},(SKILL[s.skill]?SKILL[s.skill][0]+" ":"")+L(s.h).replace(/^\d+\.\s*/,"").replace(/<[^>]+>/g,"")));
     const sk=SKILL[s.skill]; const sec=h("section",{class:"sec sk-"+(s.skill||"x"),id},h("h2",null,sk?h("span",{class:"skb"},sk[0]+" "+sk[1]):null,h("span",{html:rich(L(s.h))})));
